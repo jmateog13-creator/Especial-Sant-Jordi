@@ -6,20 +6,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estellés Remix | Revista Musical interactiva</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'magazine-bg': '#fcfaf6',
-                        'magazine-accent': '#9f1239',
-                        'magazine-dark': '#1c1917',
+                        'magazine-bg': '#f7f2e8',
+                        'magazine-paper': '#faf6ec',
+                        'magazine-accent': '#8b0e2f',
+                        'magazine-accent-dark': '#6b0a24',
+                        'magazine-gold': '#b08a3e',
+                        'magazine-gold-light': '#d4b26a',
+                        'magazine-dark': '#141110',
+                        'magazine-ink': '#2a2522',
                     },
                     fontFamily: {
                         serif: ['Playfair Display', 'serif'],
+                        display: ['Cormorant Garamond', 'serif'],
                         sans: ['Inter', 'sans-serif'],
                     }
                 }
@@ -27,71 +35,447 @@
         }
     </script>
     <style>
-        body {
-            background-color: #fcfaf6;
-            color: #1c1917;
+        :root {
+            --accent: #8b0e2f;
+            --accent-dark: #6b0a24;
+            --gold: #b08a3e;
+            --gold-light: #d4b26a;
+            --ink: #141110;
+            --paper: #faf6ec;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
-        .drop-cap::first-letter {
-            float: left;
-            font-size: 5rem;
-            line-height: 0.8;
-            padding-right: 0.5rem;
-            font-family: 'Playfair Display', serif;
-            font-weight: 900;
-            color: #9f1239;
+        body {
+            background-color: #f7f2e8;
+            color: #2a2522;
+            background-image:
+                radial-gradient(at 12% 8%, rgba(176, 138, 62, 0.06) 0px, transparent 45%),
+                radial-gradient(at 88% 92%, rgba(139, 14, 47, 0.05) 0px, transparent 45%),
+                url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+            background-attachment: fixed;
         }
 
+        ::selection {
+            background: #8b0e2f;
+            color: #faf6ec;
+        }
+
+        /* Drop cap premium */
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 5.5rem;
+            line-height: 0.85;
+            padding: 0.35rem 0.75rem 0 0;
+            margin-right: 0.15rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: #8b0e2f;
+            background: linear-gradient(135deg, #8b0e2f 0%, #b08a3e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 0 rgba(20, 17, 16, 0.04);
+        }
+
+        /* Doble filet editorial */
         .editorial-border {
-            border-top: 4px solid #1c1917;
-            border-bottom: 1px solid #1c1917;
+            border-top: 3px solid #141110;
+            border-bottom: 1px solid #141110;
+            position: relative;
+        }
+        .editorial-border::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #141110;
+            opacity: 0.35;
+        }
+        .editorial-border::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #141110;
+            opacity: 0.35;
+        }
+
+        /* Separador daurat ornamental */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: #b08a3e;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #b08a3e 40%, #b08a3e 60%, transparent);
+            max-width: 180px;
+        }
+
+        /* Kicker de secció */
+        .section-kicker {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.35em;
+            font-size: 0.72rem;
+            color: #b08a3e;
+            text-transform: uppercase;
+        }
+
+        /* Número de secció gran (estil revista) */
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(139, 14, 47, 0.18);
+            font-size: 5.5rem;
+            line-height: 1;
+            margin-bottom: -1rem;
+            user-select: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #141110;
+        }
+
+        .section-title .accent {
+            color: #8b0e2f;
+            font-style: italic;
+            font-weight: 700;
         }
 
         input[type="radio"] {
-            accent-color: #9f1239;
+            accent-color: #8b0e2f;
         }
 
-        /* Classes per ocultar i bloquejar seccions */
+        /* Locked / unlocked seccions */
         .locked-section {
-            opacity: 0.3;
+            opacity: 0.25;
             pointer-events: none;
-            filter: blur(4px);
-            transition: all 1s ease-in-out;
+            filter: blur(6px) saturate(0.6);
+            transition: opacity 1.2s ease, filter 1.2s ease;
         }
-
         .unlocked-section {
             opacity: 1;
             pointer-events: auto;
             filter: blur(0);
-            transition: all 1s ease-in-out;
+            transition: opacity 1.2s ease, filter 1.2s ease;
         }
 
-        /* Estils del botó temporitzador */
+        /* Botó premium (temporitzador) */
         .timer-btn {
-            background-color: #9f1239;
-            color: white;
-            padding: 1rem 2rem;
+            position: relative;
+            background: linear-gradient(135deg, #8b0e2f 0%, #6b0a24 100%);
+            color: #faf6ec;
+            padding: 1.1rem 2.5rem;
             border-radius: 9999px;
-            font-weight: bold;
+            font-weight: 600;
+            letter-spacing: 0.04em;
             font-family: 'Inter', sans-serif;
-            transition: all 0.3s;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, background 0.35s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 250px;
+            min-width: 280px;
+            border: 1px solid rgba(212, 178, 106, 0.35);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.15) inset,
+                0 10px 25px -10px rgba(139, 14, 47, 0.45),
+                0 2px 6px -2px rgba(20, 17, 16, 0.2);
         }
-
+        .timer-btn::after {
+            content: "";
+            position: absolute;
+            inset: 3px;
+            border-radius: 9999px;
+            border: 1px solid rgba(212, 178, 106, 0.25);
+            pointer-events: none;
+        }
         .timer-btn:disabled {
-            background-color: #cbd5e1;
-            color: #64748b;
+            background: linear-gradient(135deg, #d6d0c2 0%, #bdb6a6 100%);
+            color: #6b645a;
             cursor: not-allowed;
+            box-shadow: 0 2px 6px -2px rgba(20, 17, 16, 0.15);
+            border-color: rgba(107, 100, 90, 0.2);
+        }
+        .timer-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.2) inset,
+                0 18px 35px -12px rgba(139, 14, 47, 0.55),
+                0 4px 10px -2px rgba(20, 17, 16, 0.25);
+        }
+        .timer-btn.light {
+            background: linear-gradient(135deg, #faf6ec 0%, #ebe1c6 100%);
+            color: #141110;
+            border: 1px solid rgba(176, 138, 62, 0.5);
+        }
+        .timer-btn.light:not(:disabled):hover {
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.4) inset,
+                0 18px 35px -12px rgba(176, 138, 62, 0.5),
+                0 4px 10px -2px rgba(20, 17, 16, 0.3);
         }
 
-        .timer-btn:not(:disabled):hover {
-            background-color: #7e0e2d;
+        /* Media card premium (seccio 2) */
+        .media-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border: 1px solid rgba(212, 178, 106, 0.22);
+            border-radius: 14px;
+            padding: 1.75rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s cubic-bezier(.2,.8,.2,1), border-color 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+        }
+        .media-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 178, 106, 0.6), transparent);
+        }
+        .media-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 178, 106, 0.55);
+            box-shadow: 0 25px 50px -20px rgba(0,0,0,0.6);
+        }
+        .media-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #d4b26a 0%, #b08a3e 45%, #8a6a2c 100%);
+            color: #141110;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px -2px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* Bandcamp button premium */
+        .bandcamp-btn {
+            position: relative;
+            background: linear-gradient(135deg, #8b0e2f 0%, #6b0a24 100%);
+            border: 1px solid rgba(212, 178, 106, 0.4);
+            border-radius: 10px;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s;
+            overflow: hidden;
+        }
+        .bandcamp-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 40%, rgba(212, 178, 106, 0.25) 50%, transparent 60%);
+            transform: translateX(-100%);
+            transition: transform 0.8s ease;
+        }
+        .bandcamp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px -15px rgba(139, 14, 47, 0.7);
+        }
+        .bandcamp-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* Poem card premium */
+        .poem-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, #faf6ec 0%, #f1ead8 100%);
+            border: 1px solid rgba(20, 17, 16, 0.08);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.8) inset,
+                0 30px 60px -30px rgba(20, 17, 16, 0.25),
+                0 8px 20px -10px rgba(20, 17, 16, 0.12);
+        }
+        .poem-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #8b0e2f 0%, #b08a3e 100%);
+        }
+        .poem-card::after {
+            content: "";
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            border: 1px solid rgba(176, 138, 62, 0.25);
+            pointer-events: none;
+        }
+
+        /* Quote pullable premium */
+        .editorial-pullquote {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 3px solid #b08a3e;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-style: italic;
+            font-size: 1.35rem;
+            line-height: 1.6;
+            color: #3b3530;
+        }
+
+        /* AI prompt card premium */
+        .ai-card {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #faf6ec 100%);
+            border: 1px solid rgba(20, 17, 16, 0.08);
+            border-radius: 18px;
+            padding: 2rem;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s;
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.9) inset,
+                0 30px 50px -25px rgba(20, 17, 16, 0.2),
+                0 6px 15px -6px rgba(20, 17, 16, 0.08);
+        }
+        .ai-card:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.9) inset,
+                0 40px 70px -25px rgba(20, 17, 16, 0.3),
+                0 10px 20px -6px rgba(20, 17, 16, 0.12);
+        }
+        .ai-card .ribbon {
+            position: absolute;
+            top: 18px;
+            right: -32px;
+            transform: rotate(35deg);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            padding: 0.3rem 3rem;
+            color: #141110;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px -3px rgba(0,0,0,0.25);
+        }
+        .ribbon-gold { background: linear-gradient(135deg, #d4b26a 0%, #b08a3e 100%); }
+        .ribbon-rose { background: linear-gradient(135deg, #f0a5b8 0%, #c9536e 100%); color: #3a0d1a; }
+        .ribbon-blue { background: linear-gradient(135deg, #a8c5e8 0%, #4a7bb8 100%); color: #0a1f3a; }
+
+        .prompt-box {
+            position: relative;
+            background:
+                linear-gradient(180deg, #141110 0%, #1f1a17 100%);
+            color: #e6dcc2;
+            border: 1px solid rgba(212, 178, 106, 0.3);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            cursor: pointer;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            user-select: all;
+        }
+        .prompt-box::before {
+            content: "PROMPT";
+            position: absolute;
+            top: -8px;
+            left: 14px;
+            background: #faf6ec;
+            color: #b08a3e;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            padding: 2px 10px;
+            border: 1px solid rgba(176, 138, 62, 0.4);
+            border-radius: 9999px;
+        }
+        .prompt-box:hover {
+            border-color: rgba(212, 178, 106, 0.7);
+            box-shadow: 0 10px 25px -10px rgba(212, 178, 106, 0.3);
+        }
+
+        /* Quiz premium */
+        .quiz-card {
+            background: linear-gradient(180deg, #ffffff 0%, #faf6ec 100%);
+            border: 1px solid rgba(20, 17, 16, 0.08);
+            border-radius: 18px;
+            box-shadow:
+                0 1px 0 rgba(255,255,255,0.9) inset,
+                0 40px 80px -30px rgba(20, 17, 16, 0.25),
+                0 10px 20px -10px rgba(20, 17, 16, 0.1);
+        }
+        .quiz-option {
+            transition: background 0.25s, border-color 0.25s, transform 0.2s;
+            border: 1px solid transparent;
+        }
+        .quiz-option:hover {
+            background: rgba(176, 138, 62, 0.08);
+            border-color: rgba(176, 138, 62, 0.3);
+        }
+        .quiz-option:has(input:checked) {
+            background: rgba(139, 14, 47, 0.06);
+            border-color: rgba(139, 14, 47, 0.4);
+        }
+
+        .quiz-submit {
+            background: linear-gradient(135deg, #8b0e2f 0%, #6b0a24 100%);
+            border: 1px solid rgba(212, 178, 106, 0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 25px -10px rgba(139, 14, 47, 0.5);
+        }
+        .quiz-submit:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 18px 35px -12px rgba(139, 14, 47, 0.6);
+        }
+
+        /* Petites animacions */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up {
+            animation: fadeUp 0.9s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        /* Laboratori lab badge */
+        .lab-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, rgba(176, 138, 62, 0.15) 0%, rgba(139, 14, 47, 0.1) 100%);
+            border: 1px solid rgba(176, 138, 62, 0.35);
+            color: #6b0a24;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+        }
+        .lab-badge .dot {
+            width: 6px; height: 6px; border-radius: 9999px;
+            background: #b08a3e;
+            box-shadow: 0 0 0 3px rgba(176, 138, 62, 0.25);
         }
     </style>
 </head>
@@ -99,38 +483,65 @@
 <body class="font-sans antialiased pb-24">
 
     <!-- HEADER / MAGAZINE COVER -->
-    <header class="max-w-5xl mx-auto px-6 pt-12 pb-8 text-center editorial-border mt-8">
-        <p class="uppercase tracking-[0.3em] text-sm font-semibold text-magazine-accent mb-4">Edició Especial 3r ESO ·
-            Música i Literatura</p>
-        <h1 class="text-6xl md:text-8xl font-serif font-black tracking-tighter mb-4 text-magazine-dark">Estellés Remix
+    <header class="max-w-5xl mx-auto px-6 pt-16 pb-10 text-center editorial-border mt-10 fade-up">
+        <p class="section-kicker mb-5">
+            <span style="display:inline-block;width:28px;height:1px;background:#b08a3e;vertical-align:middle;margin-right:12px;"></span>
+            Edició Especial · 3r ESO · Música &amp; Literatura
+            <span style="display:inline-block;width:28px;height:1px;background:#b08a3e;vertical-align:middle;margin-left:12px;"></span>
+        </p>
+        <h1 class="text-6xl md:text-8xl font-serif font-black tracking-tighter mb-5 text-magazine-dark leading-[0.9]">
+            Estellés <span class="italic font-normal text-magazine-accent" style="font-weight:400;">Remix</span>
         </h1>
-        <p class="text-xl md:text-2xl font-serif italic text-gray-600">De la tradició poètica a la Intel·ligència
-            Artificial</p>
+        <p class="font-display text-2xl md:text-3xl italic text-gray-600 font-light mb-6" style="letter-spacing:0.01em;">
+            De la tradició poètica a la Intel·ligència Artificial
+        </p>
+        <div class="gold-divider text-sm mt-4">
+            <span style="font-family:'Playfair Display',serif;font-style:italic;">vol. I · núm. 1</span>
+        </div>
     </header>
 
     <!-- SECTION 1: THE POEM & HISTORY -->
-    <section id="section1" class="max-w-5xl mx-auto px-6 py-12 unlocked-section relative">
-        <h2 class="text-4xl font-serif font-bold mb-10 text-magazine-accent border-b border-gray-200 pb-4">1. Història i Origen</h2>
-        
-        <div class="grid md:grid-cols-3 gap-8 items-start mb-16">
+    <section id="section1" class="max-w-5xl mx-auto px-6 py-16 unlocked-section relative">
+        <div class="mb-12">
+            <div class="section-number">01</div>
+            <p class="section-kicker mb-3">Capítol Primer</p>
+            <h2 class="section-title text-5xl md:text-6xl mb-4">Història &amp; <span class="accent">Origen</span></h2>
+            <div style="width:80px;height:2px;background:linear-gradient(90deg,#8b0e2f,#b08a3e);"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10 items-start mb-16">
             <div class="md:col-span-1">
-                <img src="./fotoestelles.png" alt="Vicent Andrés Estellés" class="w-full h-auto rounded-lg shadow-md border border-gray-200 object-cover">
-                <p class="text-sm text-gray-500 mt-3 italic text-center font-serif">Vicent Andrés Estellés (1924-1993)</p>
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-gradient-to-br from-magazine-gold/30 to-magazine-accent/20 rounded-lg blur-xl opacity-60 group-hover:opacity-90 transition duration-700"></div>
+                    <div class="relative overflow-hidden rounded-sm" style="box-shadow: 0 30px 60px -20px rgba(20,17,16,0.4), 0 10px 20px -8px rgba(20,17,16,0.2);">
+                        <img src="./fotoestelles.png" alt="Vicent Andrés Estellés" class="w-full h-auto object-cover transition duration-700 group-hover:scale-[1.03]" style="filter: contrast(1.05) saturate(0.9);">
+                        <div class="absolute inset-0 pointer-events-none" style="box-shadow: inset 0 0 0 1px rgba(176,138,62,0.4);"></div>
+                    </div>
+                </div>
+                <p class="text-xs tracking-[0.25em] text-magazine-gold mt-5 text-center uppercase font-semibold">El Poeta</p>
+                <p class="font-display text-lg mt-1 italic text-center text-gray-700">Vicent Andrés Estellés</p>
+                <p class="text-xs text-gray-500 text-center">1924 — 1993</p>
             </div>
-            <div class="md:col-span-2 space-y-4">
-                <p class="text-lg leading-relaxed text-gray-800 drop-cap">
-                    Vicent Andrés Estellés és considerat un dels poetes valencians més importants del segle XX i un dels grans referents de la literatura contemporània en la nostra llengua. Nascut a Burjassot l'any 1924, d'ofici forner per herència familiar, va compaginar la seva professió de periodista amb la passió d'escriure des de les entranyes. 
+            <div class="md:col-span-2 space-y-5">
+                <p class="font-display text-2xl md:text-3xl leading-snug italic text-magazine-ink font-light" style="letter-spacing:0.005em;">
+                    L'altaveu del poble, forner d'ofici i periodista de vocació — un dels grans referents de la literatura contemporània valenciana.
                 </p>
-                <p class="text-lg leading-relaxed text-gray-800">
-                    La seva obra, àmplia i intensa, connecta d'una manera directa amb el sentit del poble. Parla de la vida quotidiana, l'amor, la mort, l'ofici i la guerra, sempre amb una aspror i una honestedat literària captivadores. Es definia a si mateix com l'altaveu del poble.
+                <div class="gold-divider my-4"><span style="color:#b08a3e;font-family:'Playfair Display',serif;">❦</span></div>
+                <p class="text-lg leading-[1.85] text-gray-800 drop-cap">
+                    Vicent Andrés Estellés és considerat un dels poetes valencians més importants del segle XX i un dels grans referents de la literatura contemporània en la nostra llengua. Nascut a Burjassot l'any 1924, d'ofici forner per herència familiar, va compaginar la seva professió de periodista amb la passió d'escriure des de les entranyes.
+                </p>
+                <p class="text-lg leading-[1.85] text-gray-800">
+                    La seva obra, àmplia i intensa, connecta d'una manera directa amb el sentit del poble. Parla de la vida quotidiana, l'amor, la mort, l'ofici i la guerra, sempre amb una aspror i una honestedat literària captivadores. Es definia a si mateix com <em class="text-magazine-accent font-medium">l'altaveu del poble</em>.
                 </p>
             </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-12 items-start mt-8">
-            <div class="bg-gray-100 p-8 border-l-4 border-magazine-accent shadow-sm">
-                <h3 class="font-serif italic text-2xl mb-6 font-bold">Ací em pariren i ací estic</h3>
-                <p class="font-serif text-lg leading-relaxed text-gray-700">
+        <div class="grid md:grid-cols-2 gap-12 items-start mt-12">
+            <div class="poem-card p-10 pl-12 relative">
+                <p class="section-kicker mb-2" style="color:#b08a3e;">Poema</p>
+                <h3 class="font-serif italic text-3xl mb-2 font-bold text-magazine-dark">Ací em pariren i ací estic</h3>
+                <div style="width:40px;height:1px;background:#b08a3e;margin:1rem 0 1.5rem;"></div>
+                <p class="font-display text-xl leading-[2] text-gray-800" style="font-weight:400;">
                     Ací em pariren i ací estic.<br>
                     I com que em passen certes coses,<br>
                     ací les cante, ací les dic.<br>
@@ -156,20 +567,22 @@
                 </p>
             </div>
             <div class="space-y-6">
-                <h3 class="text-3xl font-serif font-bold mb-4 text-magazine-dark">De què tracta aquest poema?</h3>
-                <p class="text-lg leading-relaxed text-gray-800 border-l-4 border-gray-300 pl-4 py-1 italic">
+                <p class="section-kicker mb-2">Anàlisi</p>
+                <h3 class="text-4xl font-serif font-bold mb-4 text-magazine-dark leading-tight">De què tracta aquest <span class="italic text-magazine-accent">poema</span>?</h3>
+                <p class="editorial-pullquote">
                     Un crit d'identitat i arrelament a la terra. Abans de posar-li música, cal entendre la força de les seues paraules.
                 </p>
-                <p class="text-lg leading-relaxed text-gray-800">
+                <p class="text-lg leading-[1.85] text-gray-800">
                     Aquest poema funciona com una autèntica declaració d'intencions o un manifest vital. Estellés ens parla del seu arrelament profund a la seva terra urbana (<em>"Ací em pariren i ací estic"</em>). No pretén crear una poesia elitisita o hermètica, sinó transmetre senzillament tot allò que veu, sent i viu en el seu dia a dia (<em>"ací les cante, ací les dic"</em>).
                 </p>
-                <p class="text-lg leading-relaxed text-gray-800">
-                    S'hi exalta allò quotidià: treballar, estimar, riure i sofrir. Es reconeix com un home corrent (<em>"pobre de béns i ric de dies"</em>), enfocant el pas efímer del temps i cantant a "l'amor de contraban", un amor sovint fugisser i clandestí, que es converteix en la veritable esperança humana.
+                <p class="text-lg leading-[1.85] text-gray-800">
+                    S'hi exalta allò quotidià: treballar, estimar, riure i sofrir. Es reconeix com un home corrent (<em>"pobre de béns i ric de dies"</em>), enfocant el pas efímer del temps i cantant a <em class="text-magazine-accent">"l'amor de contraban"</em>, un amor sovint fugisser i clandestí, que es converteix en la veritable esperança humana.
                 </p>
             </div>
         </div>
 
-        <div class="text-center mt-16">
+        <div class="text-center mt-20">
+            <div class="gold-divider mb-8"><span style="color:#b08a3e;font-family:'Playfair Display',serif;font-size:1.1rem;">❦</span></div>
             <button id="btn-to-s2" class="timer-btn" disabled>
                 Fins que no acabes la feina no pots passar (Falten <span id="time-s1" class="ml-1 mr-1">120</span>s)
             </button>
@@ -177,104 +590,114 @@
     </section>
 
     <!-- SECTION 2: COMPARATIVE LISTENING -->
-    <section id="section2" class="bg-magazine-dark text-white py-16 mt-8 locked-section hidden">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-4xl font-serif font-bold mb-2 text-center">2. Audició Comparada</h2>
-            <p class="text-center text-gray-400 mb-12 font-serif italic">Escolta atentament aquestes set
-                interpretacions del mateix text.</p>
+    <section id="section2" class="relative py-20 mt-12 locked-section hidden overflow-hidden" style="background: linear-gradient(180deg, #141110 0%, #0d0b0a 100%); color: #faf6ec;">
+        <div class="absolute inset-0 pointer-events-none opacity-40" style="background: radial-gradient(at 20% 10%, rgba(176,138,62,0.18) 0px, transparent 45%), radial-gradient(at 80% 90%, rgba(139,14,47,0.2) 0px, transparent 45%);"></div>
+        <div class="absolute inset-x-0 top-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(212,178,106,0.5), transparent);"></div>
+        <div class="absolute inset-x-0 bottom-0 h-px" style="background: linear-gradient(90deg, transparent, rgba(212,178,106,0.5), transparent);"></div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-14">
+                <p class="section-kicker mb-3" style="color:#d4b26a;">Capítol Segon</p>
+                <h2 class="section-title text-5xl md:text-6xl mb-4" style="color:#faf6ec;">Audició <span class="italic" style="color:#d4b26a;font-weight:400;">Comparada</span></h2>
+                <div class="gold-divider mx-auto mt-4" style="max-width:400px;"><span style="color:#d4b26a;font-family:'Playfair Display',serif;">VII · versions</span></div>
+                <p class="font-display text-xl italic mt-6 text-gray-300 font-light max-w-2xl mx-auto">
+                    Escolta atentament aquestes set interpretacions del mateix text — del recitat nu al remix electrònic.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
                 <!-- Version 1: Francesc Anyó (recitat) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">1</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Francesc Anyó — Recitat</h3>
-                        <p class="text-sm text-gray-300 mb-4">La veu nua. Fixa't en el ritme intern de les paraules, les pauses i l'entonació poètica sense instruments.</p>
+                        <div class="media-badge mb-4">1</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Francesc Anyó — Recitat</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">La veu nua. Fixa't en el ritme intern de les paraules, les pauses i l'entonació poètica sense instruments.</p>
                     </div>
-                    <div class="mt-4 aspect-video rounded-md overflow-hidden bg-black/50 border border-white/10 shadow-lg">
+                    <div class="mt-4 aspect-video rounded-lg overflow-hidden bg-black/70 border border-white/10" style="box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(212,178,106,0.1);">
                         <iframe class="w-full h-full" src="https://www.youtube.com/embed/qwFSjoSQX20" title="Francesc Anyó — Ací em pariren (recitat)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
 
                 <!-- Version 2: Andreu Valor -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">2</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Andreu Valor</h3>
-                        <p class="text-sm text-gray-300 mb-4">Cançó d'autor de l'àlbum <em>Insurrecte</em>. Guitarra acústica i veu suau i melancòlica; un ambient íntim.</p>
+                        <div class="media-badge mb-4">2</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Andreu Valor</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Cançó d'autor de l'àlbum <em>Insurrecte</em>. Guitarra acústica i veu suau i melancòlica; un ambient íntim.</p>
                     </div>
-                    <div class="mt-4 aspect-video rounded-md overflow-hidden bg-black/50 border border-white/10 shadow-lg">
+                    <div class="mt-4 aspect-video rounded-lg overflow-hidden bg-black/70 border border-white/10" style="box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(212,178,106,0.1);">
                         <iframe class="w-full h-full" src="https://www.youtube.com/embed/eixMmNmH3zE" title="Andreu Valor — Ací em pariren (Insurrecte)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
 
                 <!-- Version 3: Joan Amèric & Andreu Valor (duet, Bandcamp) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">3</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Joan Amèric &amp; Andreu Valor</h3>
-                        <p class="text-sm text-gray-300 mb-4">Versió en duet, de l'àlbum <em>Co(i)nspiracions</em>. Dues veus de cantautor dialogant amb dues guitarres.</p>
+                        <div class="media-badge mb-4">3</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Joan Amèric &amp; Andreu Valor</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Versió en duet, de l'àlbum <em>Co(i)nspiracions</em>. Dues veus de cantautor dialogant amb dues guitarres.</p>
                     </div>
                     <a href="https://andreuvalor.bandcamp.com/track/ac-em-pariren" target="_blank" rel="noopener"
-                       class="mt-4 flex items-center justify-center gap-3 bg-magazine-accent hover:bg-rose-800 transition text-white font-bold rounded-md py-6 px-4 border border-white/10 shadow-lg text-center">
-                        <span class="text-2xl">▶</span>
-                        <span>Escoltar a Bandcamp ↗</span>
+                       class="bandcamp-btn mt-4 relative z-10 flex items-center justify-center gap-3 text-white font-semibold py-6 px-4 text-center tracking-wide">
+                        <span class="text-2xl relative z-10" style="color:#d4b26a;">▶</span>
+                        <span class="relative z-10">Escoltar a Bandcamp <span style="color:#d4b26a;">↗</span></span>
                     </a>
                 </div>
 
                 <!-- Version 4: Grup ODI (punk/rock) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">4</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Grup ODI — Punk/Rock</h3>
-                        <p class="text-sm text-gray-300 mb-4">Un canvi radical. Guitarres elèctriques i bateria donant un to totalment reivindicatiu.</p>
+                        <div class="media-badge mb-4">4</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Grup ODI — Punk/Rock</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Un canvi radical. Guitarres elèctriques i bateria donant un to totalment reivindicatiu.</p>
                     </div>
-                    <div class="mt-4 aspect-video rounded-md overflow-hidden bg-black/50 border border-white/10 shadow-lg">
+                    <div class="mt-4 aspect-video rounded-lg overflow-hidden bg-black/70 border border-white/10" style="box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(212,178,106,0.1);">
                         <iframe class="w-full h-full" src="https://www.youtube.com/embed/SRn2uXkxkkE" title="Grup ODI — Ací em pariren" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
 
                 <!-- Version 5: Eva Dénia / Sis veus per al Poeta (jazz/mediterrània) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">5</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Eva Dénia — Sis veus per al Poeta</h3>
-                        <p class="text-sm text-gray-300 mb-4">Versió jazz/mediterrània (<em>batre</em>). Sis veus femenines en homenatge col·lectiu a Estellés.</p>
+                        <div class="media-badge mb-4">5</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Eva Dénia — Sis veus per al Poeta</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Versió jazz/mediterrània (<em>batre</em>). Sis veus femenines en homenatge col·lectiu a Estellés.</p>
                     </div>
-                    <div class="mt-4 aspect-video rounded-md overflow-hidden bg-black/50 border border-white/10 shadow-lg">
+                    <div class="mt-4 aspect-video rounded-lg overflow-hidden bg-black/70 border border-white/10" style="box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(212,178,106,0.1);">
                         <iframe class="w-full h-full" src="https://www.youtube.com/embed/tMMjMI8Hem4" title="Sis veus per al Poeta — Ací em pariren (batre)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
 
                 <!-- Version 6: Josep Aparicio "Apa" (flamenc/valencià, Bandcamp) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">6</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Josep Aparicio "Apa" — Flamencianes</h3>
-                        <p class="text-sm text-gray-300 mb-4">Diàleg entre la tradició valenciana (fandango, cant de batre) i el flamenc (bulería, tango). Membre d'Obrint Pas.</p>
+                        <div class="media-badge mb-4">6</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Josep Aparicio "Apa" — Flamencianes</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Diàleg entre la tradició valenciana (fandango, cant de batre) i el flamenc (bulería, tango). Membre d'Obrint Pas.</p>
                     </div>
                     <a href="https://mesdemil.bandcamp.com/track/josep-aparicio-apa-ac-em-pariren" target="_blank" rel="noopener"
-                       class="mt-4 flex items-center justify-center gap-3 bg-magazine-accent hover:bg-rose-800 transition text-white font-bold rounded-md py-6 px-4 border border-white/10 shadow-lg text-center">
-                        <span class="text-2xl">▶</span>
-                        <span>Escoltar a Bandcamp ↗</span>
+                       class="bandcamp-btn mt-4 relative z-10 flex items-center justify-center gap-3 text-white font-semibold py-6 px-4 text-center tracking-wide">
+                        <span class="text-2xl relative z-10" style="color:#d4b26a;">▶</span>
+                        <span class="relative z-10">Escoltar a Bandcamp <span style="color:#d4b26a;">↗</span></span>
                     </a>
                 </div>
 
                 <!-- Version 7: Remix DJ Michel Senar (electrònica) -->
-                <div class="bg-white/10 p-6 rounded-lg backdrop-blur-sm border border-white/20 flex flex-col">
+                <div class="media-card flex flex-col">
                     <div class="flex-grow">
-                        <div class="w-12 h-12 bg-magazine-accent rounded-full flex items-center justify-center font-bold text-xl mb-4">7</div>
-                        <h3 class="text-xl font-bold mb-2 font-serif">Andreu Valor + DJ Michel Senar — Remix</h3>
-                        <p class="text-sm text-gray-300 mb-4">Versió electrònica (2023). Base programada, sintetitzadors i tractament de la veu per connectar el text amb els ritmes actuals.</p>
+                        <div class="media-badge mb-4">7</div>
+                        <h3 class="text-xl font-bold mb-2 font-serif" style="letter-spacing:-0.01em;">Andreu Valor + DJ Michel Senar — Remix</h3>
+                        <p class="text-sm text-gray-300/90 mb-4 leading-relaxed">Versió electrònica (2023). Base programada, sintetitzadors i tractament de la veu per connectar el text amb els ritmes actuals.</p>
                     </div>
-                    <div class="mt-4 aspect-video rounded-md overflow-hidden bg-black/50 border border-white/10 shadow-lg">
+                    <div class="mt-4 aspect-video rounded-lg overflow-hidden bg-black/70 border border-white/10" style="box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(212,178,106,0.1);">
                         <iframe class="w-full h-full" src="https://www.youtube.com/embed/Osb10pjbhMw" title="Ací em pariren (Remix) — Andreu Valor + DJ Michel Senar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
 
             <div class="text-center">
-                <button id="btn-to-s3" class="timer-btn bg-white text-magazine-dark" disabled>
+                <div class="gold-divider mb-8" style="max-width:320px;margin-left:auto;margin-right:auto;"><span style="color:#d4b26a;font-family:'Playfair Display',serif;">❦</span></div>
+                <button id="btn-to-s3" class="timer-btn light" disabled>
                     Fins que no acabes la feina no pots passar (Falten <span id="time-s2" class="ml-1 mr-1 text-magazine-accent font-bold">480</span>s)
                 </button>
             </div>
@@ -282,185 +705,194 @@
     </section>
 
     <!-- SECTION 3: INTERACTIVE QUIZ -->
-    <section id="section3" class="max-w-4xl mx-auto px-6 py-16 locked-section hidden">
-        <h2 class="text-4xl font-serif font-bold mb-2 text-magazine-accent">3. Test d'Escolta Activa</h2>
-        <p class="mb-8 text-gray-600">Comprova si has sabut detectar les diferències musicals abans de passar a la IA.
-        </p>
+    <section id="section3" class="max-w-4xl mx-auto px-6 py-20 locked-section hidden">
+        <div class="mb-10">
+            <div class="section-number">03</div>
+            <p class="section-kicker mb-3">Capítol Tercer</p>
+            <h2 class="section-title text-5xl md:text-6xl mb-4">Test d'Escolta <span class="accent">Activa</span></h2>
+            <div style="width:80px;height:2px;background:linear-gradient(90deg,#8b0e2f,#b08a3e);"></div>
+            <p class="mt-5 font-display text-xl italic text-gray-600 max-w-2xl font-light">Comprova si has sabut detectar les diferències musicals abans de passar a la IA.</p>
+        </div>
 
-        <form id="quiz-form" class="space-y-8 bg-white p-8 border border-gray-200 shadow-md rounded-xl relative">
+        <form id="quiz-form" class="quiz-card space-y-10 p-10 relative">
 
             <div id="quiz-overlay"
-                class="absolute inset-0 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-center rounded-xl hidden">
-                <div class="bg-green-100 text-green-800 p-6 rounded-lg shadow-xl text-center font-bold text-xl">
-                    ✅ Test superat! Desbloquejant l'última fase...
+                class="absolute inset-0 bg-white/70 backdrop-blur-sm z-10 flex items-center justify-center rounded-2xl hidden">
+                <div class="p-8 rounded-xl text-center font-bold text-xl" style="background: linear-gradient(135deg, #d4efdc 0%, #b8e0c3 100%); color:#1d5331; border:1px solid rgba(29,83,49,0.25); box-shadow: 0 25px 50px -15px rgba(29,83,49,0.35);">
+                    ✦ Test superat · Desbloquejant l'última fase…
                 </div>
             </div>
 
             <!-- Q1 -->
             <div>
-                <p class="font-bold text-lg mb-3">1. Quina versió no té música i només és la veu recitant el poema?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">1. Quina versió no té música i només és la veu recitant el poema?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q1" value="a"> <span>Andreu Valor</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q1" value="b"> <span>Francesc Anyó</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q1" value="c"> <span>Grup ODI</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q1" value="d"> <span>DJ Michel Senar</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q1" value="a"> <span>Andreu Valor</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q1" value="b"> <span>Francesc Anyó</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q1" value="c"> <span>Grup ODI</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q1" value="d"> <span>DJ Michel Senar</span></label>
                 </div>
             </div>
 
             <!-- Q2 -->
             <div>
-                <p class="font-bold text-lg mb-3">2. Quina versió fusiona el cant valencià tradicional amb el flamenc (bulería, fandango)?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">2. Quina versió fusiona el cant valencià tradicional amb el flamenc (bulería, fandango)?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q2" value="a"> <span>Sis veus per al Poeta (Eva Dénia)</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q2" value="b"> <span>Grup ODI</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q2" value="c"> <span>Josep Aparicio "Apa"</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q2" value="d"> <span>Joan Amèric &amp; Andreu Valor</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q2" value="a"> <span>Sis veus per al Poeta (Eva Dénia)</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q2" value="b"> <span>Grup ODI</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q2" value="c"> <span>Josep Aparicio "Apa"</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q2" value="d"> <span>Joan Amèric &amp; Andreu Valor</span></label>
                 </div>
             </div>
 
             <!-- Q3 -->
             <div>
-                <p class="font-bold text-lg mb-3">3. Veritable o Fals: La versió del Grup ODI té un tempo més ràpid i una agressivitat sonora molt més forta que la d'Andreu Valor.</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">3. Veritable o Fals: La versió del Grup ODI té un tempo més ràpid i una agressivitat sonora molt més forta que la d'Andreu Valor.</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q3" value="a"> <span>Veritable</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q3" value="b"> <span>Fals</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q3" value="a"> <span>Veritable</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q3" value="b"> <span>Fals</span></label>
                 </div>
             </div>
 
             <!-- Q4 -->
             <div>
-                <p class="font-bold text-lg mb-3">4. A la versió d'Andreu Valor (<em>Insurrecte</em>), quina funció principal fa la guitarra acústica?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">4. A la versió d'Andreu Valor (<em>Insurrecte</em>), quina funció principal fa la guitarra acústica?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q4" value="a"> <span>Crear una base harmònica íntima i suau.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q4" value="b"> <span>Marcar un ritme fort per a ballar.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q4" value="c"> <span>Fer un solo virtuosístic que tapa la veu.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q4" value="a"> <span>Crear una base harmònica íntima i suau.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q4" value="b"> <span>Marcar un ritme fort per a ballar.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q4" value="c"> <span>Fer un solo virtuosístic que tapa la veu.</span></label>
                 </div>
             </div>
 
             <!-- Q5 -->
             <div>
-                <p class="font-bold text-lg mb-3">5. Quina versió utilitza sintetitzadors, bases electròniques i efectes propis de la música de club?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">5. Quina versió utilitza sintetitzadors, bases electròniques i efectes propis de la música de club?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q5" value="a"> <span>Joan Amèric &amp; Andreu Valor</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q5" value="b"> <span>Andreu Valor + DJ Michel Senar (Remix)</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q5" value="c"> <span>Francesc Anyó</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q5" value="d"> <span>Josep Aparicio "Apa"</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q5" value="a"> <span>Joan Amèric &amp; Andreu Valor</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q5" value="b"> <span>Andreu Valor + DJ Michel Senar (Remix)</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q5" value="c"> <span>Francesc Anyó</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q5" value="d"> <span>Josep Aparicio "Apa"</span></label>
                 </div>
             </div>
 
             <!-- Q6 -->
             <div>
-                <p class="font-bold text-lg mb-3">6. La versió d'Eva Dénia dins <em>Sis veus per al Poeta</em> destaca sobretot per:</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">6. La versió d'Eva Dénia dins <em>Sis veus per al Poeta</em> destaca sobretot per:</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q6" value="a"> <span>L'ús de guitarres elèctriques distorsionades.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q6" value="b"> <span>La combinació de diverses veus femenines amb un aire jazzístic i mediterrani.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q6" value="c"> <span>Un ritme de reggaeton.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q6" value="d"> <span>El recitat sense cap instrument.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q6" value="a"> <span>L'ús de guitarres elèctriques distorsionades.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q6" value="b"> <span>La combinació de diverses veus femenines amb un aire jazzístic i mediterrani.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q6" value="c"> <span>Un ritme de reggaeton.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q6" value="d"> <span>El recitat sense cap instrument.</span></label>
                 </div>
             </div>
 
             <!-- Q7 -->
             <div>
-                <p class="font-bold text-lg mb-3">7. Què diferencia la versió en duet (Joan Amèric &amp; Andreu Valor) de la d'Andreu Valor sol?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">7. Què diferencia la versió en duet (Joan Amèric &amp; Andreu Valor) de la d'Andreu Valor sol?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q7" value="a"> <span>Hi ha dues veus masculines dialogant.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q7" value="b"> <span>Afegeix una orquestra simfònica completa.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q7" value="c"> <span>Està feta només amb sintetitzadors.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q7" value="d"> <span>Canvia completament la lletra del poema.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q7" value="a"> <span>Hi ha dues veus masculines dialogant.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q7" value="b"> <span>Afegeix una orquestra simfònica completa.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q7" value="c"> <span>Està feta només amb sintetitzadors.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q7" value="d"> <span>Canvia completament la lletra del poema.</span></label>
                 </div>
             </div>
 
             <!-- Q8 -->
             <div>
-                <p class="font-bold text-lg mb-3">8. Per què creus que un mateix poema pot inspirar versions tan diferents (punk, flamenc, jazz, electrònica...)?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">8. Per què creus que un mateix poema pot inspirar versions tan diferents (punk, flamenc, jazz, electrònica...)?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q8" value="a"> <span>Perquè el text original és poc important.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q8" value="b"> <span>Perquè les paraules d'Estellés són prou universals i potents per ser reinterpretades.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q8" value="c"> <span>Perquè és només una moda passatgera.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q8" value="d"> <span>Perquè tots els músics volen imitar-se entre ells.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q8" value="a"> <span>Perquè el text original és poc important.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q8" value="b"> <span>Perquè les paraules d'Estellés són prou universals i potents per ser reinterpretades.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q8" value="c"> <span>Perquè és només una moda passatgera.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q8" value="d"> <span>Perquè tots els músics volen imitar-se entre ells.</span></label>
                 </div>
             </div>
 
             <!-- Q9 -->
             <div>
-                <p class="font-bold text-lg mb-3">9. Quina versió s'acosta més a un estil musical tradicional valencià (cant de batre)?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">9. Quina versió s'acosta més a un estil musical tradicional valencià (cant de batre)?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q9" value="a"> <span>El remix electrònic de DJ Michel Senar.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q9" value="b"> <span>La del Grup ODI.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q9" value="c"> <span>"Ací em pariren (batre)" d'Eva Dénia i companyes.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q9" value="d"> <span>El duet Joan Amèric &amp; Andreu Valor.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q9" value="a"> <span>El remix electrònic de DJ Michel Senar.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q9" value="b"> <span>La del Grup ODI.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q9" value="c"> <span>"Ací em pariren (batre)" d'Eva Dénia i companyes.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q9" value="d"> <span>El duet Joan Amèric &amp; Andreu Valor.</span></label>
                 </div>
             </div>
 
             <!-- Q10 -->
             <div>
-                <p class="font-bold text-lg mb-3">10. Quina és la funció expressiva principal del recitat de Francesc Anyó?</p>
+                <p class="font-serif font-bold text-xl mb-4 text-magazine-dark" style="letter-spacing:-0.01em;">10. Quina és la funció expressiva principal del recitat de Francesc Anyó?</p>
                 <div class="space-y-2">
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q10" value="a"> <span>Distreure l'oient amb ritmes complexos.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q10" value="b"> <span>Fer ballar el públic.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q10" value="c"> <span>Destacar el ritme intern del poema, les pauses i l'entonació.</span></label>
-                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded"><input type="radio" name="q10" value="d"> <span>Substituir totalment el text original.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q10" value="a"> <span>Distreure l'oient amb ritmes complexos.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q10" value="b"> <span>Fer ballar el públic.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q10" value="c"> <span>Destacar el ritme intern del poema, les pauses i l'entonació.</span></label>
+                    <label class="quiz-option flex items-center space-x-3 cursor-pointer p-3 rounded-lg"><input type="radio" name="q10" value="d"> <span>Substituir totalment el text original.</span></label>
                 </div>
             </div>
 
             <button type="button" onclick="checkQuizAndUnlock()"
-                class="bg-magazine-accent text-white px-6 py-3 rounded font-bold hover:bg-rose-900 transition w-full">Corregir Test</button>
+                class="quiz-submit text-white px-6 py-4 rounded-full font-semibold w-full tracking-wider uppercase text-sm">Corregir Test</button>
             <div id="quiz-error" class="hidden mt-4 p-4 rounded-lg font-bold text-center bg-red-100 text-red-800"></div>
             <div id="quiz-score" class="hidden mt-4 p-4 rounded-lg font-bold text-center"></div>
         </form>
     </section>
 
     <!-- SECTION 4: AI MUSIC CREATION -->
-    <section id="section4" class="max-w-5xl mx-auto px-6 py-16 border-t-2 border-gray-200 locked-section hidden">
-        <div class="text-center mb-12">
-            <span
-                class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Laboratori
-                d'Innovació</span>
-            <h2 class="text-4xl font-serif font-bold mt-4 mb-4 text-magazine-dark">4. Hackejant Estellés amb IA</h2>
-            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Missió desbloquejada. Farem servir la IA generativa de
-                música per crear versions noves. Obre el generador musical i copia i enganxa aquests
-                <strong>prompts</strong> en anglès.
+    <section id="section4" class="max-w-6xl mx-auto px-6 py-24 locked-section hidden relative">
+        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:1px;background:linear-gradient(90deg,transparent,#b08a3e,transparent);"></div>
+
+        <div class="text-center mb-14">
+            <div class="lab-badge mb-6">
+                <span class="dot"></span>
+                Laboratori d'Innovació
+            </div>
+            <div class="section-number mb-2">04</div>
+            <h2 class="section-title text-5xl md:text-6xl mb-5">Hackejant Estellés <span class="accent">amb IA</span></h2>
+            <div class="gold-divider mx-auto" style="max-width:280px;"><span style="color:#b08a3e;font-family:'Playfair Display',serif;">❦</span></div>
+            <p class="font-display text-xl md:text-2xl italic text-gray-600 max-w-2xl mx-auto mt-6 font-light leading-relaxed">
+                Missió desbloquejada. Farem servir la IA generativa de música per crear versions noves. Obre el generador musical i copia aquests <span class="text-magazine-accent not-italic font-semibold">prompts</span> en anglès.
             </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
+        <div class="grid md:grid-cols-3 gap-8">
             <!-- Style 1 -->
-            <div class="bg-white p-8 border border-gray-200 shadow-lg rounded-2xl relative overflow-hidden group">
-                <div
-                    class="absolute top-0 right-0 bg-yellow-400 text-yellow-900 font-bold text-xs px-3 py-1 rounded-bl-lg">
-                    Estil 1</div>
-                <h3 class="text-2xl font-serif font-bold mb-2">Òpera Clàssica</h3>
-                <p class="text-sm text-gray-500 mb-4">Volem dramatisme, una orquestra gran i una veu potent.</p>
-                <div
-                    class="bg-gray-100 p-4 rounded border border-gray-300 font-mono text-sm text-gray-800 select-all cursor-pointer hover:bg-gray-200">
-                    Symphonic orchestra, classical tenor voice, dramatic mood, operatic climax, emotional acoustic
-                    instruments.
+            <div class="ai-card group">
+                <div class="ribbon ribbon-gold">Estil I</div>
+                <p class="section-kicker mb-2" style="color:#b08a3e;">Orquestral</p>
+                <h3 class="text-3xl font-serif font-bold mb-3 text-magazine-dark" style="letter-spacing:-0.02em;">Òpera Clàssica</h3>
+                <p class="text-sm text-gray-600 mb-6 leading-relaxed">Volem dramatisme, una orquestra gran i una veu potent que ompli l'auditori.</p>
+                <div class="prompt-box">
+                    Symphonic orchestra, classical tenor voice, dramatic mood, operatic climax, emotional acoustic instruments.
                 </div>
             </div>
 
             <!-- Style 2 -->
-            <div class="bg-white p-8 border border-gray-200 shadow-lg rounded-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-pink-500 text-white font-bold text-xs px-3 py-1 rounded-bl-lg">
-                    Estil 2</div>
-                <h3 class="text-2xl font-serif font-bold mb-2">Reggaeton</h3>
-                <p class="text-sm text-gray-500 mb-4">Canviem el ritme. Busquem una base ballable i urbana.</p>
-                <div
-                    class="bg-gray-100 p-4 rounded border border-gray-300 font-mono text-sm text-gray-800 select-all cursor-pointer hover:bg-gray-200">
+            <div class="ai-card group">
+                <div class="ribbon ribbon-rose">Estil II</div>
+                <p class="section-kicker mb-2" style="color:#c9536e;">Urbà</p>
+                <h3 class="text-3xl font-serif font-bold mb-3 text-magazine-dark" style="letter-spacing:-0.02em;">Reggaeton</h3>
+                <p class="text-sm text-gray-600 mb-6 leading-relaxed">Canviem el ritme. Busquem una base ballable, moderna i urbana.</p>
+                <div class="prompt-box">
                     Reggaeton beat, dembow rhythm, upbeat synthesizer, catchy melody, male urban vocal, danceable tempo.
                 </div>
             </div>
 
             <!-- Style 3 -->
-            <div class="bg-white p-8 border border-gray-200 shadow-lg rounded-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 bg-blue-500 text-white font-bold text-xs px-3 py-1 rounded-bl-lg">
-                    Estil 3</div>
-                <h3 class="text-2xl font-serif font-bold mb-2">Electrònica</h3>
-                <p class="text-sm text-gray-500 mb-4">Anem al futur. Sintetitzadors, baixos forts i ritme de club.</p>
-                <div
-                    class="bg-gray-100 p-4 rounded border border-gray-300 font-mono text-sm text-gray-800 select-all cursor-pointer hover:bg-gray-200">
+            <div class="ai-card group">
+                <div class="ribbon ribbon-blue">Estil III</div>
+                <p class="section-kicker mb-2" style="color:#4a7bb8;">Futurista</p>
+                <h3 class="text-3xl font-serif font-bold mb-3 text-magazine-dark" style="letter-spacing:-0.02em;">Electrònica</h3>
+                <p class="text-sm text-gray-600 mb-6 leading-relaxed">Anem al futur: sintetitzadors, baixos forts i un ritme de club potent.</p>
+                <div class="prompt-box">
                     EDM, house beat, heavy bass, electronic synthesizers, futuristic vocals, high energy drop.
                 </div>
             </div>
+        </div>
+
+        <!-- Colophon -->
+        <div class="mt-20 text-center">
+            <div class="gold-divider mb-6" style="max-width:400px;margin-left:auto;margin-right:auto;"><span style="color:#b08a3e;font-family:'Playfair Display',serif;font-style:italic;">Fi</span></div>
+            <p class="font-display italic text-gray-500 text-lg">Estellés Remix · Sant Jordi MMXXVI</p>
         </div>
     </section>
 
